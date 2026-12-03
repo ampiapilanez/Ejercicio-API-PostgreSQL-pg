@@ -1,0 +1,4 @@
+node_modules
+.env //guarda contraseñas 
+//gitignote no se publica en git
+
