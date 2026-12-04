@@ -5,7 +5,7 @@ import { deleteProducto, getAllSProductos, getProductoId, postCreateProducto, pu
 
 
 export const serviciosQueries = {
-     getAllServicios: `
+    getAllServicios: `
                     SELECT *
                     FROM servicios`,
     getServiciosId: `
@@ -53,5 +53,18 @@ export const productosQueries = {
                     INSERT INTO producto (nombre, descripcion)
                     Values ($1, $2)
                     RETURNING *
+                    `
+}
+
+export const userQueries = {
+    createUser: `
+                INSERT INTO usuario (nombre, email, password)
+                Values ($1, $2, $3)
+                RETURNING *
+                `,
+    buscarPorEmail: `
+                    SELECT *
+                    FROM usuario
+                    WHERE email = $1
                     `
 }

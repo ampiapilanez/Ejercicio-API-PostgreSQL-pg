@@ -6,6 +6,7 @@ import helmet from "helmet";
 
 import routerServicios from './routes/routesServicios.js';
 import routersProductos from './routes/routesProsductos.js';
+import routesUser from './routes/routesUser.js';
 
 
 const app = express();
@@ -25,6 +26,7 @@ app.use(express.urlencoded())
 app.use(express.json());
 app.use('/api/v1', routerServicios);
 app.use('/api/v1', routersProductos);
+app.use('/api/v1', routesUser);
 
 //poner a la app a la escucha de un puerto y especificarf el puerto 
 app.listen(port, () => {
