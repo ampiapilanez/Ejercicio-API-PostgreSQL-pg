@@ -2,6 +2,15 @@
 import {validationResult} from "express-validator"
 
 
+/**
+ * Middleware que valida el resultado de las reglas de `express-validator`.
+ * Si existen errores de validación responde con estado 400 y el detalle; en caso contrario continúa.
+ *
+ * @param {import('express').Request} req - Petición HTTP con los resultados de validación.
+ * @param {import('express').Response} res - Respuesta HTTP.
+ * @param {import('express').NextFunction} next - Continúa con el siguiente middleware.
+ * @returns {void|import('express').Response} Respuesta 400 si hay errores; si no, delega con `next()`.
+ */
 export const validateImputs = (req, res, next) => {
 
     //duevelve clase con sus errores 
@@ -9,8 +18,8 @@ export const validateImputs = (req, res, next) => {
 
 //si el array NO esta vacio 
 //isEmpte metodo de validation
-    if(errors.notEmpty()){
-        return res.status(400).Json({
+    if(!errors.isEmpty()){
+        return res.status(400).json({
             ok:true,
             //al detectra fallos gestionar la salida
             //mapped: mostrar errores junto a cada imput (front)

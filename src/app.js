@@ -1,34 +1,41 @@
 
 //Importar la libreria
-import express from 'express';
+import express from "express";
 import "dotenv/config";
 import helmet from "helmet";
+import cors from 'cors';
+import cookieParser from "cookie-parser";
+import swaggerUi from "swagger-ui-express";
+import { swaggerSpec } from "./config/swagger.js";
+
 
 import routerServicios from './routes/routesServicios.js';
-import routersProductos from './routes/routesProsductos.js';
-import routesUser from './routes/routesUser.js';
+import routersProductos from './routes/routesProductos.js';
+import routesAuth from './routes/authRuter.js';
 
 
 const app = express();
-app.use(helmet());
 //seguridad, middle
+app.use(helmet());
 
-//donde se despliega 
+app.use(cors());
+
+
+//donde se despliega - PUERTO DEL SERVIDOR
 const port = process.env.PORT || 3000;
 //middleword para todo el archivo
+app.use(cookieParser())
 app.use(express.urlencoded())
-
-
-//lo que nos entra a traves del formulario 
-//midrdlee de body.parse 
-
-
 app.use(express.json());
+
+
+//RUTAS
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.use('/api/v1', routerServicios);
 app.use('/api/v1', routersProductos);
-app.use('/api/v1', routesUser);
+app.use('/api/v1/auth', routesAuth);
 
-//poner a la app a la escucha de un puerto y especificarf el puerto 
+//ARRANCA EL SERVIDOR 
 app.listen(port, () => {
     console.log('Servidor en puerto', port);
 });

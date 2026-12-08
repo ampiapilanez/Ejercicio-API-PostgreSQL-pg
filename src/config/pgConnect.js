@@ -1,7 +1,13 @@
-//Pool: Evitan abrir y cerrar una conexión en cada consulta. Mantienen conexiones abiertas y las asignan a las peticiones según hagan falta.
+//conjunto de conexiones disponibles para que el resto del proyecto pueda ejecutar consultas en PostgreSQL
 import { Pool } from "pg";
 
-//instancia pool guardando datos sensibles en .env
+/**
+ * Pool de conexiones reutilizables a PostgreSQL.
+ * Los parámetros de conexión se obtienen de las variables de entorno definidas en `.env`.
+ *
+ * @constant
+ * @type {import('pg').Pool}
+ */
 export const pool = new Pool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT,
@@ -12,6 +18,7 @@ export const pool = new Pool({
 
 //realiza prueba automatica de conexion 
 //curret: confirmar sitio de conexion 
+//pool.query = recibe propiedad query y los valores(opcional)
 pool.query("SELECT current_database(), current_schema()")
     .then(resp => console.log("BASE DE DATOS:", resp.rows))
     .catch(error => console.log(error.message))

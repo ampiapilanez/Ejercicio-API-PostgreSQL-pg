@@ -1,9 +1,20 @@
-import { pool } from "../config/pgConnect.js";
-import { deleteServicio, getAllServicios, getServiciosId, postCreateAServicio, putActualizarServicio } from "../controllers/controlersServicios.js";
-import { deleteProducto, getAllSProductos, getProductoId, postCreateProducto, putActualizarProducto } from "../controllers/controllersProductos.js";
+/**
+ * Consultas SQL parametrizadas para la entidad de servicios.
+ *
+ * @typedef {Object} ServiciosQueries
+ * @property {string} getAllServicios - Selecciona todos los servicios.
+ * @property {string} getServiciosId - Selecciona un servicio por su id (`$1`).
+ * @property {string} deleteServicio - Elimina un servicio por su id (`$1`) y devuelve la fila eliminada.
+ * @property {string} updateServicio - Actualiza `nombre` (`$1`) y `descripcion` (`$2`) de un servicio por id (`$3`).
+ * @property {string} postCreateAServicio - Inserta un servicio con `nombre` (`$1`) y `descripcion` (`$2`).
+ */
 
-
-
+/**
+ * Conjunto de consultas SQL para la tabla `servicios`.
+ *
+ * @constant
+ * @type {ServiciosQueries}
+ */
 export const serviciosQueries = {
     getAllServicios: `
                     SELECT *
@@ -17,7 +28,7 @@ export const serviciosQueries = {
                     WHERE id = $1
                     RETURNING *
                     `,
-    putActualizarServicio: `
+    updateServicio: `
                     UPDATE servicios
                     SET nombre = $1, descripcion = $2
                     WHERE id = $3
@@ -30,6 +41,23 @@ export const serviciosQueries = {
                     `
 }
 
+/**
+ * Consultas SQL parametrizadas para la entidad de productos.
+ *
+ * @typedef {Object} ProductosQueries
+ * @property {string} getAllSProductos - Selecciona todos los productos.
+ * @property {string} getProductoId - Selecciona un producto por su id (`$1`).
+ * @property {string} deleteProducto - Elimina un producto por su id (`$1`) y devuelve la fila eliminada.
+ * @property {string} updateProducto - Actualiza `nombre` (`$1`) y `descripcion` (`$2`) de un producto por id (`$3`).
+ * @property {string} postCreateProducto - Inserta un producto con `nombre` (`$1`) y `descripcion` (`$2`).
+ */
+
+/**
+ * Conjunto de consultas SQL para la tabla `producto`.
+ *
+ * @constant
+ * @type {ProductosQueries}
+ */
 export const productosQueries = {
     getAllSProductos: `
                     SELECT *
@@ -43,7 +71,7 @@ export const productosQueries = {
                     WHERE id = $1
                     RETURNING *
                     `,
-    putActualizarProducto: `
+    updateProducto: `
                     UPDATE producto
                     SET nombre = $1, descripcion = $2
                     WHERE id = $3
@@ -56,6 +84,20 @@ export const productosQueries = {
                     `
 }
 
+/**
+ * Consultas SQL parametrizadas para la entidad de usuarios.
+ *
+ * @typedef {Object} UserQueries
+ * @property {string} createUser - Inserta un usuario con `nombre` (`$1`), `email` (`$2`) y `password` (`$3`).
+ * @property {string} buscarPorEmail - Selecciona un usuario por su `email` (`$1`).
+ */
+
+/**
+ * Conjunto de consultas SQL para la tabla `usuario`.
+ *
+ * @constant
+ * @type {UserQueries}
+ */
 export const userQueries = {
     createUser: `
                 INSERT INTO usuario (nombre, email, password)

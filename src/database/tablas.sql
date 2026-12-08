@@ -1,23 +1,23 @@
 
-//TABLA SERVICIOS 
-CREATE TABLE servicios { 
-  servicio int NOT NULL AUTO_INCREMENT, 
-  nombre varchar(255), 
-  descripcion varchar(255), 
-};
+-- TABLA SERVICIOS
+CREATE TABLE servicios (
+  id SERIAL PRIMARY KEY,
+  nombre VARCHAR(255),
+  descripcion VARCHAR(255)
+);
 
-//TABLA PRODUCTOS 
+-- TABLA PRODUCTOS
 CREATE TABLE producto (
   id SERIAL PRIMARY KEY,
   nombre VARCHAR(150) NOT NULL,
   descripcion VARCHAR(150) NOT NULL
 );
 
-//TABLA USUARIOS 
+-- TABLA USUARIOS
 CREATE TABLE usuario (
   id SERIAL PRIMARY KEY,
   nombre VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
-  password VARCHAR(100)NOT NULL,
-  role VARCHAR(100)NOT NULL DEFAULT 'user'
+  password VARCHAR(100) NOT NULL,
+  role VARCHAR(100) NOT NULL DEFAULT 'user'
 );
