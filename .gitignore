@@ -1,4 +1,7 @@
-node_modules
-.env //guarda contraseñas 
-//gitignote no se publica en git
-
+//ignora tu archivo de credenciales
+.env 
+//ignora otros archivos de entorno
+.env.*
+//permite que Git incluya la plantilla de ejemplo
+!.env.example
+node_modules/
